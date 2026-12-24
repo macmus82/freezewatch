@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.freezewatch.report</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>__HOME__/Library/Scripts/fw_report.sh 24 &gt; __HOME__/Library/FreezeWatch/report-$(date +%Y-%m-%d).txt 2&gt;&amp;1; find __HOME__/Library/FreezeWatch -name 'report-*.txt' -mtime +30 -delete</string>
+  </array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>55</integer></dict>
+  <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>
